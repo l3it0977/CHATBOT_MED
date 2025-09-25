@@ -1,0 +1,19 @@
+{
+  "css.validate": false,
+  "tailwindCSS.includeLanguages": {
+    "html": "html",
+    "javascript": "javascript",
+    "typescript": "typescript",
+    "css": "css"
+  },
+  "editor.quickSuggestions": {
+    "strings": true
+  },
+  "python.defaultInterpreterPath": "${workspaceFolder}/mi_entorno/Scripts/python.exe",
+  "python.analysis.extraPaths": [
+    "${workspaceFolder}/mi_entorno/Lib/site-packages"
+  ],
+  "python.analysis.typeCheckingMode": "basic",
+  "python.analysis.diagnosticMode": "workspace",
+  "python.analysis.autoImportCompletions": true
+}

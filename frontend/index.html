@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ROBOTECH - Asistente Inteligente de Neuroanatomía</title>
+    <!-- Reset CSS -->
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { min-height: 100vh; }
+    </style>
+    <!-- Estilos de la aplicación -->
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/components.css">
+    <link rel="stylesheet" href="styles/navigation.css">
+    <link rel="stylesheet" href="styles/chat.css">
+    <link rel="stylesheet" href="styles/documents.css">
+    <link rel="stylesheet" href="styles/about.css">
+    <link rel="stylesheet" href="styles/toast.css">
+    <!-- Fuentes -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-brain"></i>
+                    <span>ROBOTECH</span>
+                </div>
+                <nav class="nav">
+                    <a href="pages/home.html" class="nav-link active" data-page="home">Inicio</a>
+                    <a href="pages/chat.html" class="nav-link" data-page="chat">Chat</a>
+                    <a href="pages/documents.html" class="nav-link" data-page="documents">Documentos</a>
+                    <a href="pages/about.html" class="nav-link" data-page="about">Acerca de</a>
+                </nav>
+                <div class="header-actions">
+                    <button class="btn-secondary" id="themeToggle">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <div class="connection-status" id="connectionStatus">
+                        <div class="status-indicator offline"></div>
+                        <span>Desconectado</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <div id="content">
+            <!-- El contenido de las páginas se cargará aquí dinámicamente -->
+        </div>
+    </main>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-spinner">
+            <i class="fas fa-brain fa-spin"></i>
+            <p>Procesando con IA...</p>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Scripts -->
+    <script src="js/theme.js" type="module"></script>
+    <script src="js/toast.js" type="module"></script>
+    <script src="js/mobile.js" type="module"></script>
+    <script src="js/config.js" type="module"></script>
+    <script src="js/state.js" type="module"></script>
+    <script src="js/api.js" type="module"></script>
+    <script src="js/chat.js" type="module"></script>
+    <script src="js/documents.js" type="module"></script>
+    <script src="js/ui.js" type="module"></script>
+    <script src="js/main.js" type="module"></script>
+    <script>
+        // Iniciar la aplicación cuando el DOM esté listo y los scripts estén cargados
+        window.addEventListener('load', () => {
+            // Verificar que todos los scripts se hayan cargado
+            const requiredScripts = ['CONFIG', 'AppState', 'API', 'UI', 'chatManager', 'documentManager', 'RobotechApp'];
+            const missingScripts = requiredScripts.filter(script => !window[script]);
+            
+            if (missingScripts.length > 0) {
+                console.error('Error: Faltan scripts necesarios:', missingScripts);
+                return;
+            }
+
+            // Inicializar la aplicación
+            window.app = new RobotechApp();
+            window.app.init().catch(console.error);
+        });
+    </script>
+</body>
+</html>

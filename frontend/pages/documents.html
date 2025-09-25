@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ROBOTECH - Documentos</title>
+    <link rel="stylesheet" href="../styles/main.css">
+    <link rel="stylesheet" href="../styles/components.css">
+    <link rel="stylesheet" href="../styles/navigation.css">
+    <link rel="stylesheet" href="../styles/documents.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../styles/documents.css">
+    <link rel="stylesheet" href="../styles/toast.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div id="toast" class="toast"></div>
+    <div class="container">
+        <div class="documents-header">
+            <h2>Gestión de Documentos</h2>
+            <p>Administra tus documentos PDF y revisa el historial de procesamiento</p>
+        </div>
+        
+        <div class="documents-content">
+            <div class="upload-section">
+                <input type="file" id="pdfUpload" accept=".pdf" style="display: none;" />
+                <button id="uploadBtn" class="btn-primary">
+                    <i class="fas fa-upload"></i>
+                    <span>Subir Documento</span>
+                </button>
+                <div id="uploadProgress" class="upload-progress" style="display: none;">
+                    <div class="progress-bar">
+                        <div class="progress-fill"></div>
+                    </div>
+                    <span class="progress-text">0%</span>
+                </div>
+            </div>
+
+            <div class="documents-stats">
+                <div class="stat-card">
+                    <i class="fas fa-file-pdf"></i>
+                    <div class="stat-info">
+                        <span class="stat-number" id="totalDocuments">0</span>
+                        <span class="stat-label">Documentos Totales</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-brain"></i>
+                    <div class="stat-info">
+                        <span class="stat-number" id="totalChunks">0</span>
+                        <span class="stat-label">Fragmentos Procesados</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-tags"></i>
+                    <div class="stat-info">
+                        <span class="stat-number" id="totalEntities">0</span>
+                        <span class="stat-label">Entidades Médicas</span>
+                    </div>
+                </div>
+            </div>
+
+            <div id="documentList" class="documents-list">
+                <!-- Los documentos se cargarán aquí dinámicamente -->
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/config.js"></script>
+    <script src="../js/api.js"></script>
+    <script src="../js/documents.js"></script>
+    <script src="../js/ui.js"></script>
+    <script src="../js/toast.js"></script>
+                    <div class="progress-bar">
+                        <div class="progress-fill"></div>
+                    </div>
+                    <span class="progress-text">0%</span>
+                </div>
+            </div>
+            <div class="documents-list" id="documentsGrid">
+                <!-- Documentos se cargarán aquí -->
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,214 @@
+// Gestor de interfaz de usuario
+class UIManager {
+  constructor() {
+    this.currentSection = "home";
+    this.theme = window.AppState?.theme || "light";
+    this.toastContainer = null;
+    this.loadingOverlay = null;
+  }
+
+  // Inicializar UI
+  init() {
+    this.toastContainer = document.getElementById("toastContainer");
+    this.loadingOverlay = document.getElementById("loadingOverlay");
+
+    this.setupNavigation();
+    this.setupTheme();
+    this.setupConnectionStatus();
+    this.setupButtons();
+
+    console.log("[v0] UI Manager inicializado");
+  }
+
+  // Configurar navegación
+  setupNavigation() {
+    const navLinks = document.querySelectorAll(".nav-link");
+    const contentDiv = document.getElementById("content");
+
+    // Cargar la página inicial (home)
+    this.loadPage("pages/home.html");
+
+    navLinks.forEach((link) => {
+      link.addEventListener("click", async (e) => {
+        e.preventDefault();
+        const pageUrl = link.getAttribute("href");
+        
+        // Actualizar navegación activa
+        navLinks.forEach(l => l.classList.remove("active"));
+        link.classList.add("active");
+
+        // Cargar contenido de la página
+        await this.loadPage(pageUrl);
+      });
+    });
+  }
+
+  // Cargar página
+  async loadPage(url) {
+    try {
+      const contentDiv = document.getElementById("content");
+      
+      // Mostrar loading
+      this.showLoading();
+
+      // Cargar el contenido de la página
+      const response = await fetch(url);
+      if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+      const html = await response.text();
+
+      // Extraer el contenido del body
+      const parser = new DOMParser();
+      const doc = parser.parseFromString(html, 'text/html');
+      const bodyContent = doc.querySelector('.container').innerHTML;
+
+      // Insertar el contenido y ocultar loading
+      contentDiv.innerHTML = `<div class="container">${bodyContent}</div>`;
+      this.hideLoading();
+
+      // Reinicializar componentes específicos según la página
+      const pageName = url.split('/').pop().replace('.html', '');
+      this.initializePageComponents(pageName);
+    } catch (error) {
+      console.error("Error loading page:", error);
+      this.showToast("Error al cargar la página", "error");
+      this.hideLoading();
+    }
+  }
+
+  // Inicializar componentes específicos de cada página
+  initializePageComponents(pageName) {
+    switch(pageName) {
+      case 'chat':
+        if (window.chatManager?.init) {
+          window.chatManager.init();
+        }
+        break;
+      case 'documents':
+        if (window.documentManager?.init) {
+          window.documentManager.init();
+        }
+        break;
+      case 'home':
+        const startChatBtn = document.getElementById('startChatBtn');
+        const uploadDocBtn = document.getElementById('uploadDocBtn');
+        if (startChatBtn) {
+          startChatBtn.addEventListener('click', () => {
+            document.querySelector('[data-page="chat"]').click();
+          });
+        }
+        if (uploadDocBtn) {
+          uploadDocBtn.addEventListener('click', () => {
+            document.querySelector('[data-page="documents"]').click();
+          });
+        }
+        break;
+    }
+  }
+
+  // Configurar tema
+  setupTheme() {
+    const themeToggle = document.getElementById("themeToggle");
+    
+    if (themeToggle) {
+      themeToggle.addEventListener("click", () => {
+        this.toggleTheme();
+      });
+    }
+
+    // Aplicar tema inicial
+    this.applyTheme(this.theme);
+  }
+
+  // Cambiar tema
+  toggleTheme() {
+    this.theme = this.theme === "light" ? "dark" : "light";
+    this.applyTheme(this.theme);
+    window.AppState?.setTheme(this.theme);
+  }
+
+  // Aplicar tema
+  applyTheme(theme) {
+    document.body.classList.remove("light-theme", "dark-theme");
+    document.body.classList.add(`${theme}-theme`);
+    this.updateThemeButton();
+  }
+
+  // Actualizar botón de tema
+  updateThemeButton() {
+    const themeToggle = document.getElementById("themeToggle");
+    if (themeToggle) {
+      const icon = themeToggle.querySelector("i");
+      icon.classList.remove("fa-sun", "fa-moon");
+      icon.classList.add(this.theme === "light" ? "fa-moon" : "fa-sun");
+    }
+  }
+
+  // Configurar estado de conexión
+  setupConnectionStatus() {
+    this.updateConnectionStatus(false);
+  }
+
+  // Actualizar estado de conexión
+  updateConnectionStatus(connected) {
+    const statusIndicator = document.querySelector(".status-indicator");
+    const statusText = document.querySelector("#connectionStatus span");
+
+    if (statusIndicator && statusText) {
+      statusIndicator.classList.remove("online", "offline");
+      statusIndicator.classList.add(connected ? "online" : "offline");
+      statusText.textContent = connected ? "Conectado" : "Desconectado";
+    }
+  }
+
+  // Configurar botones
+  setupButtons() {
+    // Se configuran en initializePageComponents según la página
+  }
+
+  // Mostrar loading
+  showLoading() {
+    if (this.loadingOverlay) {
+      this.loadingOverlay.style.display = "flex";
+    }
+  }
+
+  // Ocultar loading
+  hideLoading() {
+    if (this.loadingOverlay) {
+      this.loadingOverlay.style.display = "none";
+    }
+  }
+
+  // Mostrar toast
+  showToast(message, type = "info") {
+    if (!this.toastContainer) return;
+
+    const toast = document.createElement("div");
+    toast.className = `toast toast-${type}`;
+    toast.innerHTML = `
+      <i class="fas ${this.getToastIcon(type)}"></i>
+      <span>${message}</span>
+    `;
+
+    this.toastContainer.appendChild(toast);
+
+    // Eliminar después de 5 segundos
+    setTimeout(() => {
+      toast.classList.add("fade-out");
+      setTimeout(() => toast.remove(), 300);
+    }, 5000);
+  }
+
+  // Obtener icono para toast
+  getToastIcon(type) {
+    switch (type) {
+      case "success": return "fa-check-circle";
+      case "error": return "fa-exclamation-circle";
+      case "warning": return "fa-exclamation-triangle";
+      default: return "fa-info-circle";
+    }
+  }
+}
+
+// Crear instancia global
+window.UI = new UIManager();
